@@ -37,8 +37,8 @@ There are some ways to implement AOP is done through a similar hot deployment, b
 Based on this I am through the JDK6 provided Instrumentation-API implementation of the use of HotSwap technology without restarting the JVM in the case of any method to achieve AOP enhancements. And performance overhead is still within acceptable limits
 
 
-##### Provides a plug-and-play module management container
-In order to realize the dynamic hot-swapping of the sandbox module, the container client and the sandbox dynamic pluggable container communicate with the HTTP protocol. The bottom layer uses Jetty8 as the HTTP server.
+##### Provides a plug-and-play jvmSandboxModule management container
+In order to realize the dynamic hot-swapping of the sandbox jvmSandboxModule, the container client and the sandbox dynamic pluggable container communicate with the HTTP protocol. The bottom layer uses Jetty8 as the HTTP server.
 
 #### What can the JVM-SANDBOX do？
 

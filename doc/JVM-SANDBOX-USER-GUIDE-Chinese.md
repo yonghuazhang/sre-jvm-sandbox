@@ -53,8 +53,8 @@
            SERVER_PORT : 49903
         UNSAFE_SUPPORT : ENABLE
           SANDBOX_HOME : /Users/luanjia/opt/sandbox/lib/..
-            MODULE_LIB : /Users/luanjia/opt/sandbox/lib/../module
-       USER_MODULE_LIB : /Users/luanjia/.sandbox-module
+            MODULE_LIB : /Users/luanjia/opt/sandbox/lib/../jvmSandboxModule
+       USER_MODULE_LIB : /Users/luanjia/.sandbox-jvmSandboxModule
 EVENT_POOL_SUPPORT : ENABLE
 EVENT_POOL_KEY_MIN : 100
 EVENT_POOL_KEY_MAX : 2000
@@ -90,8 +90,8 @@ EVENT_POOL_KEY_MAX : 2000
         |   +--sandbox-agent.jar
         |   +--sandbox-core.jar
         |   `--sandbox-spy.jar
-        `--module/
-            `--sandbox-mgr-module.jar
+        `--jvmSandboxModule/
+            `--sandbox-mgr-jvmSandboxModule.jar
   ```
 
   - **./sandbox/bin/sandbox.sh**
@@ -116,13 +116,13 @@ EVENT_POOL_KEY_MAX : 2000
       |sandbox-core.jar|沙箱内核|
       |sandbox-spy.jar|沙箱间谍库<br>用于提供插桩埋点的间谍类|
 
-  - **./sandbox/module/**
+  - **./sandbox/jvmSandboxModule/**
 
       沙箱系统管理模块目录，沙箱自身提供的各种功能也都是通过模块的形式来完成。
       
-      当前提供了用于模块管理功能的`module-mgr`模块`sandbox-mgr-module.jar`，这个模块非常重要，不要轻易的进行删除。你也可以将自己实现的模块管理功能替换这个管理模块。
+      当前提供了用于模块管理功能的`jvmSandboxModule-mgr`模块`sandbox-mgr-jvmSandboxModule.jar`，这个模块非常重要，不要轻易的进行删除。你也可以将自己实现的模块管理功能替换这个管理模块。
       
-      还有更多重要的通用性模块也可以放在此处，但如果和业务相关比较紧密导致需要频繁加载的模块建议是放在`${HOME}/.sandbox-module/`目录下完成。两个目录详细的区别可以见[沙箱模块目录](#沙箱模块目录)
+      还有更多重要的通用性模块也可以放在此处，但如果和业务相关比较紧密导致需要频繁加载的模块建议是放在`${HOME}/.sandbox-jvmSandboxModule/`目录下完成。两个目录详细的区别可以见[沙箱模块目录](#沙箱模块目录)
       
 - **日志目录结构**
 
@@ -136,15 +136,15 @@ EVENT_POOL_KEY_MAX : 2000
 
   沙箱拥有两个加载模块的目录，用途各自不一。
   
-  - `./sandbox/module/`
+  - `./sandbox/jvmSandboxModule/`
   
-     沙箱系统模块目录，用于存放沙箱通用的管理模块，比如用于沙箱模块管理功能的`module-mgr`模块，未来的模块运行质量监控模块、安全校验模块也都将存放在此处，跟随沙箱的发布而分发。
+     沙箱系统模块目录，用于存放沙箱通用的管理模块，比如用于沙箱模块管理功能的`jvmSandboxModule-mgr`模块，未来的模块运行质量监控模块、安全校验模块也都将存放在此处，跟随沙箱的发布而分发。
      
      系统模块不受`sandbox.sh`脚本的`-f`、`-F`参数的影响，只有`-R`参数能让沙箱重新加载系统模块目录下的所有模块。
      
      系统模块不建议频繁重新加载，如果有必要重新加载可以使用`-R`参数
   
-  - `${HOME}/.sandbox-module/`
+  - `${HOME}/.sandbox-jvmSandboxModule/`
 
      沙箱用户模块目录，一般用于存放用户自研的模块。自研的模块经常要面临频繁的版本升级工作，当需要进行模块动态热插拔替换的时候，可以使用`-f`或`-F`参数来完成。
 
@@ -154,8 +154,8 @@ EVENT_POOL_KEY_MAX : 2000
      - 一个JAR包下可以申明多个模块，模块需要符合Java SPI规范，要求
 
          1. 必须拥有publish的无参构造函数
-         1. 必须实现`com.alibaba.jvm.sandbox.api.Module`接口
-         1. 必须完成`META-INF/services/com.alibaba.jvm.sandbox.api.Module`文件中的注册（Java SPI规范要求）
+         1. 必须实现`com.alibaba.jvm.sandbox.api.JvmSandboxModule`接口
+         1. 必须完成`META-INF/services/com.alibaba.jvm.sandbox.api.JvmSandboxModule`文件中的注册（Java SPI规范要求）
         
      - 同一个JAR包所声明的所有模块共享同一个ModuleJarClassLoader   
         
@@ -226,7 +226,7 @@ EVENT_POOL_KEY_MAX : 2000
   
 - `-F`
 
-  强制刷新用户模块(`${HOME}/.sandbox-module/`目录下的模块)。
+  强制刷新用户模块(`${HOME}/.sandbox-jvmSandboxModule/`目录下的模块)。
   
   - 首先卸载掉所有已加载的用户模块，然后再重新进行加载
   - 当任何一个模块加载失败时，忽略该模块，继续加载其他可加载的模块
@@ -243,17 +243,17 @@ EVENT_POOL_KEY_MAX : 2000
    
 - `-R`
 
-  沙箱重置，沙箱重置的时候将会强制刷新所有的系统模块`./sandbox/module/`和所有的用户模块`${HOME}/.sandbox-module/`，类似于沙箱系统重启。
+  沙箱重置，沙箱重置的时候将会强制刷新所有的系统模块`./sandbox/jvmSandboxModule/`和所有的用户模块`${HOME}/.sandbox-jvmSandboxModule/`，类似于沙箱系统重启。
   
 - `-u`
 
-  卸载指定模块，支持通配符表达式子。卸载模块不会区分系统模块和用户模块，所有模块都可以通过这个参数完成卸载，所以切记不要卸载了`module-mgr`，否则你将失去模块管理功能。
+  卸载指定模块，支持通配符表达式子。卸载模块不会区分系统模块和用户模块，所有模块都可以通过这个参数完成卸载，所以切记不要卸载了`jvmSandboxModule-mgr`，否则你将失去模块管理功能。
   
   > EXAMPLE
   > 
   > ```
-  > # 目标JVM进程号为4321，需要卸载的模块名为`debug-module`
-  > ./sandbox.sh -p 4321 -u 'debug-module'
+  > # 目标JVM进程号为4321，需要卸载的模块名为`debug-jvmSandboxModule`
+  > ./sandbox.sh -p 4321 -u 'debug-jvmSandboxModule'
   >
   > # 也可以使用通配符
   > ./sandbox.sh -p 4321 -u 'debug-*'
@@ -274,16 +274,16 @@ EVENT_POOL_KEY_MAX : 2000
   > EXAMPLE
   >
   > ```
-  > # 目标JVM进程号为4321，需要观察的模块名为`module-mgr`
-  > ./sandbox.sh -p 4321 -m 'module-mgr'
-  >       ID : module-mgr
+  > # 目标JVM进程号为4321，需要观察的模块名为`jvmSandboxModule-mgr`
+  > ./sandbox.sh -p 4321 -m 'jvmSandboxModule-mgr'
+  >       ID : jvmSandboxModule-mgr
   >  VERSION : 0.0.0.1
   >   AUTHOR : luanjia@taobao.com
-  > JAR_FILE : /Users/luanjia/opt/sandbox/lib/../module/sandbox-mgr-module.jar
+  > JAR_FILE : /Users/luanjia/opt/sandbox/lib/../jvmSandboxModule/sandbox-mgr-jvmSandboxModule.jar
    >    STATE : FROZEN
     >     MODE : {AGENT,ATTACH}
-   >    CLASS : class com.alibaba.jvm.sandbox.module.mgr.ModuleMgrModule
-  >   LOADER : ModuleJarClassLoader[crc32=1721245995;file=/Users/luanjia/opt/sandbox/lib/../module/sandbox-mgr-module.jar;]
+   >    CLASS : class com.alibaba.jvm.sandbox.module.mgr.ModuleMgrJvmSandboxModuleeMgrModule
+  >   LOADER : ModuleJarClassLoader[crc32=1721245995;file=/Users/luanjia/opt/sandbox/lib/../jvmSandboxModule/sandbox-mgr-jvmSandboxModule.jar;]
     >     cCnt : 0
     >     mCnt : 0
   > ```

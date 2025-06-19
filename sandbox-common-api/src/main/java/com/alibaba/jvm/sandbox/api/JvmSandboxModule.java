@@ -6,7 +6,7 @@ package com.alibaba.jvm.sandbox.api;
  * 要求模块的实现必须符合JDK6的SPI规范
  * </p>
  * <ol>
- * <li>必须实现{@link Module}接口</li>
+ * <li>必须实现{@link JvmSandboxModule}接口</li>
  * <li>必须拥有无参构造函数</li>
  * <li>必须在{@code META-INF/services/com.alibaba.jvm.sandbox.api.Module}文件中注册</li>
  * </ol>
@@ -16,6 +16,6 @@ package com.alibaba.jvm.sandbox.api;
  *
  * @author luanjia@taobao.com
  */
-public interface Module {
+public interface JvmSandboxModule {
 
 }

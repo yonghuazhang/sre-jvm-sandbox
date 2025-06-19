@@ -234,7 +234,7 @@ public class BrokenClockTinkerModule implements Module {
 
 #### 根据SPI规范注册
 
-1. 创建`META-INF/services/com.alibaba.jvm.sandbox.api.Module`文件
+1. 创建`META-INF/services/com.alibaba.jvm.sandbox.api.JvmSandboxModule`文件
 2. 往文件内容中将之前的模块注入进来
 
      ```
@@ -278,14 +278,14 @@ public class BrokenClockTinkerModule implements Module {
 1. 将打好的包复制到用户模块目录下
 
     ```
-    cp target/clock-tinker-1.0-SNAPSHOT-jar-with-dependencies.jar ~/.sandbox-module/
+    cp target/clock-tinker-1.0-SNAPSHOT-jar-with-dependencies.jar ~/.sandbox-jvmSandboxModule/
     ```
     
 1. 启动沙箱
 
     ```
     ./sandbox.sh -p 64229 -l
-    module-mgr          	ACTIVE  	LOADED  	0    	0    	0.0.0.1        	luanjia@taobao.com
+    jvmSandboxModule-mgr          	ACTIVE  	LOADED  	0    	0    	0.0.0.1        	luanjia@taobao.com
 info                	ACTIVE  	LOADED  	0    	0    	0.0.0.1        	luanjia@taobao.com
 broken-clock-tinker 	ACTIVE  	LOADED  	0    	0    	UNKNOW_VERSION 	UNKNOW_AUTHOR
     ```
@@ -361,7 +361,7 @@ public void repairDelay() {
 
 ```
 ./sandbox.sh -p 64229 -f
-module flush finished, total=3;
+jvmSandboxModule flush finished, total=3;
 ```
 
 模块刷新的时候首先会冻结原有模块，并清理删除原有的插桩代码。所以在模块刷新完成之后我们看到之前被修好的`checkState()`方法又发作了

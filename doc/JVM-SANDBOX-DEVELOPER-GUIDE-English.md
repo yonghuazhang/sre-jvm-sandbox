@@ -155,7 +155,7 @@ java.lang.IllegalStateException
   
 ### Repair damaged bells
 
-Obviously, the normal working clock is what we want to achieve, but now we are running on hand is just a damaged clock. Next, we fix this damaged clock to describe how to build a sandbox module to repair the damaged clock and explain how the module is working.
+Obviously, the normal working clock is what we want to achieve, but now we are running on hand is just a damaged clock. Next, we fix this damaged clock to describe how to build a sandbox jvmSandboxModule to repair the damaged clock and explain how the jvmSandboxModule is working.
 
 #### 问题定位
 
@@ -167,11 +167,11 @@ The problem lies in two parts of `BrokenClock` 's
 
 #### Create a Java project `clock-tinker`
 
-1. Assuming the use of MAVEN, add the sandbox module to rely on the two libraries
+1. Assuming the use of MAVEN, add the sandbox jvmSandboxModule to rely on the two libraries
 
     ```xml
     <!-- 
-         The sandbox module API
+         The sandbox jvmSandboxModule API
     -->
     <dependency>
         <groupId>com.alibaba.jvm.sandbox</groupId>
@@ -191,11 +191,11 @@ The problem lies in two parts of `BrokenClock` 's
     </dependency>
     ```
 
-#### Write the module code
+#### Write the jvmSandboxModule code
 
 ```java
 /**
- * Repair damaged module
+ * Repair damaged jvmSandboxModule
  */
 @Information(id = "broken-clock-tinker")
 public class BrokenClockTinkerModule implements Module {
@@ -231,8 +231,8 @@ public class BrokenClockTinkerModule implements Module {
 
 #### Register according to SPI specification
 
-1. Create`META-INF/service/com.alibaba.jvm.sandbox.api.Module`file
-2. Paste the previous module into the contents of the file
+1. Create`META-INF/service/com.alibaba.jvm.sandbox.api.JvmSandboxModule`file
+2. Paste the previous jvmSandboxModule into the contents of the file
 
      ```
      com.github.ompc.demo.jvm.sandbox.clocktinker.BrokenClockTinkerModule
@@ -272,22 +272,22 @@ public class BrokenClockTinkerModule implements Module {
     mvn clean package
     ```
     
-3. Copy the prepared package to the user module directory
+3. Copy the prepared package to the user jvmSandboxModule directory
 
     ```
-    cp target/clock-tinker-1.0-SNAPSHOT-jar-with-dependencies.jar ~/.sandbox-module/
+    cp target/clock-tinker-1.0-SNAPSHOT-jar-with-dependencies.jar ~/.sandbox-jvmSandboxModule/
     ```
     
 4. Start sandbox
 
     ```
     ./sandbox.sh -p 64229 -l
-    module-mgr          	ACTIVE  	LOADED  	0    	0    	0.0.0.1        	luanjia@taobao.com
+    jvmSandboxModule-mgr          	ACTIVE  	LOADED  	0    	0    	0.0.0.1        	luanjia@taobao.com
 info                	ACTIVE  	LOADED  	0    	0    	0.0.0.1        	luanjia@taobao.com
 broken-clock-tinker 	ACTIVE  	LOADED  	0    	0    	UNKNOW_VERSION 	UNKNOW_AUTHOR
     ```
     
-    You can see that the `broken-clock-tinker` module has been loaded correctly by the sandbox
+    You can see that the `broken-clock-tinker` jvmSandboxModule has been loaded correctly by the sandbox
     
 1. Activate the fix checkState () method
 
@@ -354,14 +354,14 @@ public void repairDelay() {
 }
 ```
 
-Continue to pack, deploy, and after this replacement module, we perform module hot deployment replacement
+Continue to pack, deploy, and after this replacement jvmSandboxModule, we perform jvmSandboxModule hot deployment replacement
 
 ```
 ./sandbox.sh -p 64229 -f
-module flush finished, total=3;
+jvmSandboxModule flush finished, total=3;
 ```
 
-Module refresh when the first will freeze the original module, and clean up the original plug the code to delete. So after the module refresh is complete, we see the previously repaired `checkState ()` method has attacked.
+Module refresh when the first will freeze the original jvmSandboxModule, and clean up the original plug the code to delete. So after the jvmSandboxModule refresh is complete, we see the previously repaired `checkState ()` method has attacked.
 
 ```
 2017-02-27 21:45:54
@@ -422,10 +422,10 @@ It does not matter, we continue to complete the repair work
 
 ### Summary
 
-In this tutorial, we show you how to use the sandbox module to change the execution of the original method, which involves the core of the sandbox `ModuleEventWatcher`, the implementation of this class can be injected through the` @ Resource` comment.
+In this tutorial, we show you how to use the sandbox jvmSandboxModule to change the execution of the original method, which involves the core of the sandbox `ModuleEventWatcher`, the implementation of this class can be injected through the` @ Resource` comment.
 
 - Through the process of changing the `BEFORE` event, you can circumvent the execution of the original method body, thus bypassing the embarrassing thing of the delay of the` delay () `method.
 
 - By changing the process in the `THROWS` event session, the` checkState () `method should be thrown to throw the return value.
 
-You can even spy on, tamper with parameters, return value, throw the exception, etc., which will be able to achieve through the sandbox module. Sandbox module can help you achieve a lot of interesting features, look forward to your imagination.
+You can even spy on, tamper with parameters, return value, throw the exception, etc., which will be able to achieve through the sandbox jvmSandboxModule. Sandbox jvmSandboxModule can help you achieve a lot of interesting features, look forward to your imagination.

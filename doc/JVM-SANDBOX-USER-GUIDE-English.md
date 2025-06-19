@@ -50,15 +50,15 @@ There are two ways to start the sandbox：`ATTACH` or `AGENT`
            SERVER_PORT : 49903
         UNSAFE_SUPPORT : ENABLE
           SANDBOX_HOME : /Users/vlinux/opt/sandbox/lib/..
-            MODULE_LIB : /Users/vlinux/opt/sandbox/lib/../module
-       USER_MODULE_LIB : /Users/vlinux/.sandbox-module
+            MODULE_LIB : /Users/vlinux/opt/sandbox/lib/../jvmSandboxModule
+       USER_MODULE_LIB : /Users/vlinux/.sandbox-jvmSandboxModule
     EVENT_POOL_SUPPORT : ENABLE
     EVENT_POOL_KEY_MIN : 100
     EVENT_POOL_KEY_MAX : 2000
       EVENT_POOL_TOTAL : 3000
   ```
 
-Then the sandbox has been successfully implanted in the target JVM, and opened a port and loaded all modules.
+Then the sandbox has been successfully implanted in the target JVM, and opened a port and loaded all jvmSandboxModules.
 
 - **AGENT**
 
@@ -70,7 +70,7 @@ Then the sandbox has been successfully implanted in the target JVM, and opened a
   -javaagent:/Users/vlinux/opt/sandbox/lib/sandbox-agent.jar
   ```
   
-  When starting the JVM this will load the `sandbox` module before any of the application code is loaded.
+  When starting the JVM this will load the `sandbox` jvmSandboxModule before any of the application code is loaded.
 
 ### Introduction to Sandbox Engineering
 
@@ -88,8 +88,8 @@ Then the sandbox has been successfully implanted in the target JVM, and opened a
         |   +--sandbox-agent.jar
         |   +--sandbox-core.jar
         |   `--sandbox-spy.jar
-        `--module/
-            `--sandbox-mgr-module.jar
+        `--jvmSandboxModule/
+            `--sandbox-mgr-jvmSandboxModule.jar
   ```
 
   - **./sandbox/bin/sandbox.sh**
@@ -114,13 +114,13 @@ Then the sandbox has been successfully implanted in the target JVM, and opened a
       |sandbox-core.jar|Sandbox kernel|
       |sandbox-spy.jar|Sandbox spy library<br>Spyware used to provide burnt pits|
 
-  - **./sandbox/module/**
+  - **./sandbox/jvmSandboxModule/**
 
-      Sandbox system management module directory, the sandbox itself provides a variety of functions are also through the form of modules to complete.
+      Sandbox system management jvmSandboxModule directory, the sandbox itself provides a variety of functions are also through the form of jvmSandboxModules to complete.
       
-      The `module-mgr` module` sandbox-mgr-module.jar`, which is currently available for module management, is very important and should not be easily removed. You can also replace the management module with your own module management function.
+      The `jvmSandboxModule-mgr` jvmSandboxModule` sandbox-mgr-jvmSandboxModule.jar`, which is currently available for jvmSandboxModule management, is very important and should not be easily removed. You can also replace the management jvmSandboxModule with your own jvmSandboxModule management function.
       
-      There are more important commonality modules that can be placed here, but if the business is more closely related to the need to frequently load the module recommendations are placed in the `$ {HOME} /. Sandbox-module /` directory to complete. Details of the two directories can be seen [sandbox module directory] (# sandbox module directory)
+      There are more important commonality jvmSandboxModules that can be placed here, but if the business is more closely related to the need to frequently load the jvmSandboxModule recommendations are placed in the `$ {HOME} /. Sandbox-jvmSandboxModule /` directory to complete. Details of the two directories can be seen [sandbox jvmSandboxModule directory] (# sandbox jvmSandboxModule directory)
       
 - **Log directory structure**
 
@@ -130,50 +130,50 @@ Then the sandbox has been successfully implanted in the target JVM, and opened a
 
   After the sandbox starts, a hidden file `$ {HOME} /. Sandbox.token` will be created. This file will complete the interaction between the target JVM process and the sandbox client process.
 
-- **<span id="#Sandbox module directory">Sandbox module directory</span>**
+- **<span id="#Sandbox jvmSandboxModule directory">Sandbox jvmSandboxModule directory</span>**
 
-  The sandbox has two catalogs for loading modules, each of which is different.
+  The sandbox has two catalogs for loading jvmSandboxModules, each of which is different.
   
-  - `./sandbox/module/`
+  - `./sandbox/jvmSandboxModule/`
   
-     Sandbox system module directory, used to store the sandbox common management module, such as for the sandbox module management function `module-mgr` module, the future module operation quality monitoring module, security check module will also be stored here , Distributed along with the release of the sandbox.
+     Sandbox system jvmSandboxModule directory, used to store the sandbox common management jvmSandboxModule, such as for the sandbox jvmSandboxModule management function `jvmSandboxModule-mgr` jvmSandboxModule, the future jvmSandboxModule operation quality monitoring jvmSandboxModule, security check jvmSandboxModule will also be stored here , Distributed along with the release of the sandbox.
      
-     The system module is not affected by the `sandbox.sh` script's` -f`, `-F` parameter. Only the` -R` parameter allows the sandbox to reload all modules under the system module directory.
+     The system jvmSandboxModule is not affected by the `sandbox.sh` script's` -f`, `-F` parameter. Only the` -R` parameter allows the sandbox to reload all jvmSandboxModules under the system jvmSandboxModule directory.
      
-     The system module does not recommend frequent reloading, and if necessary reload can use the `-R` parameter
+     The system jvmSandboxModule does not recommend frequent reloading, and if necessary reload can use the `-R` parameter
   
-  - `${HOME}/.sandbox-module/`
+  - `${HOME}/.sandbox-jvmSandboxModule/`
 
-     Sandbox user module directory, generally used to store the user self-research module. Self-research modules often face frequent version upgrades that can be done using the `-f` or` -F` parameters when a hot hot swap replacement is required.
+     Sandbox user jvmSandboxModule directory, generally used to store the user self-research jvmSandboxModule. Self-research jvmSandboxModules often face frequent version upgrades that can be done using the `-f` or` -F` parameters when a hot hot swap replacement is required.
 
- - **Sandbox module**
+ - **Sandbox jvmSandboxModule**
 
-     - All sandbox modules can be designed for hot swapping
-     - A JAR package can declare multiple modules, the module needs to meet the Java SPI specification, requirements
+     - All sandbox jvmSandboxModules can be designed for hot swapping
+     - A JAR package can declare multiple jvmSandboxModules, the jvmSandboxModule needs to meet the Java SPI specification, requirements
 
          1. You must have a nonparametric constructor for publish
-         2. You must implement the `com.alibaba.jvm.sandbox.api.Module` interface
-         3. You must complete the registration in the `META-INF / services / com.alibaba.jvm.sandbox.api.Module` file (Java SPI specification requirements)
+         2. You must implement the `com.alibaba.jvm.sandbox.api.JvmSandboxModule` interface
+         3. You must complete the registration in the `META-INF / services / com.alibaba.jvm.sandbox.api.JvmSandboxModule` file (Java SPI specification requirements)
         
-     - All modules declared in the same JAR package share the same ModuleJarClassLoader   
+     - All jvmSandboxModules declared in the same JAR package share the same ModuleJarClassLoader   
         
-     - There are four states in the module
+     - There are four states in the jvmSandboxModule
 
          - onLoad
 
-            Module is properly loaded by the sandbox, the sandbox will allow the module to normally apply for HTTP, WEBSOCKET and other resources
+            Module is properly loaded by the sandbox, the sandbox will allow the jvmSandboxModule to normally apply for HTTP, WEBSOCKET and other resources
             
           - unload
 
-             The sandbox will no longer see the module, before the allocation of all resources to the module will be recycled, including the module has been listening to the event of the class will be removed from the interception pile, clean and leave no sequelae.
+             The sandbox will no longer see the jvmSandboxModule, before the allocation of all resources to the jvmSandboxModule will be recycled, including the jvmSandboxModule has been listening to the event of the class will be removed from the interception pile, clean and leave no sequelae.
                
            - onActive
            
-              After the module is loaded successfully, the default is frozen state, need to actively activate the code. The module can only listen to the sandbox event in the active state.
+              After the jvmSandboxModule is loaded successfully, the default is frozen state, need to actively activate the code. The jvmSandboxModule can only listen to the sandbox event in the active state.
                
            - onFreeze
 
-               After the module enters the frozen state, all the sandbox events that are listening before will be blocked. It should be noted that the frozen module will not return the event to listen to the code plug, only `delete ()`, `wathcing ()` or module is unloaded when the plug code will be cleared.
+               After the jvmSandboxModule enters the frozen state, all the sandbox events that are listening before will be blocked. It should be noted that the frozen jvmSandboxModule will not return the event to listen to the code plug, only `delete ()`, `wathcing ()` or jvmSandboxModule is unloaded when the plug code will be cleared.
 
 ### Configuration file
 
@@ -222,38 +222,38 @@ Then the sandbox has been successfully implanted in the target JVM, and opened a
   
 - `-l`
 
-  Lists the modules already loaded in the target JVM sandbox
+  Lists the jvmSandboxModules already loaded in the target JVM sandbox
   
 - `-F`
 
-  Forced to refresh the user module (`$ {HOME} /. Sandbox-module /` directory of the module).
+  Forced to refresh the user jvmSandboxModule (`$ {HOME} /. Sandbox-jvmSandboxModule /` directory of the jvmSandboxModule).
   
-  - First uninstall all the loaded user modules and then reload them
-  - When any module fails to load, ignore the module and continue loading other loadable modules
-  - When the module is unloaded, it will release the sandbox as a resource for the module
+  - First uninstall all the loaded user jvmSandboxModules and then reload them
+  - When any jvmSandboxModule fails to load, ignore the jvmSandboxModule and continue loading other loadable jvmSandboxModules
+  - When the jvmSandboxModule is unloaded, it will release the sandbox as a resource for the jvmSandboxModule
 
      - HTTP link
      - WEBSOCKET link
      - ModuleJarClassLoader
-     - The event is caused by the unloading of the module
+     - The event is caused by the unloading of the jvmSandboxModule
 
 - `-f`
 
-   Refresh the user module, the steps are like `-F` parameters. But when any one module fails to load, the current operation of the refresh, the current failure of the module and the module to be loaded will not continue to be loaded.
+   Refresh the user jvmSandboxModule, the steps are like `-F` parameters. But when any one jvmSandboxModule fails to load, the current operation of the refresh, the current failure of the jvmSandboxModule and the jvmSandboxModule to be loaded will not continue to be loaded.
    
 - `-R`
 
-  Sandbox reset，when the sandbox is reset, all system modules `/ sandbox / module /` and all user modules `$ {HOME} /. Sandbox-module /` will be forced to refresh all system modules.
+  Sandbox reset，when the sandbox is reset, all system jvmSandboxModules `/ sandbox / jvmSandboxModule /` and all user jvmSandboxModules `$ {HOME} /. Sandbox-jvmSandboxModule /` will be forced to refresh all system jvmSandboxModules.
   
 - `-u`
 
-  Unloads the specified module to support wildcard expression subkeys. The uninstall module does not distinguish between the system module and the user module. All modules can be uninstalled with this parameter, so remember not to uninstall `module-mgr`, otherwise you will lose the module management function.
+  Unloads the specified jvmSandboxModule to support wildcard expression subkeys. The uninstall jvmSandboxModule does not distinguish between the system jvmSandboxModule and the user jvmSandboxModule. All jvmSandboxModules can be uninstalled with this parameter, so remember not to uninstall `jvmSandboxModule-mgr`, otherwise you will lose the jvmSandboxModule management function.
   
   > EXAMPLE
   > 
   > ```
-  > # The target JVM process number is 4321，The modules that need to be uninstalled are named `debug-module`
-  > ./sandbox.sh -p 4321 -u 'debug-module'
+  > # The target JVM process number is 4321，The jvmSandboxModules that need to be uninstalled are named `debug-jvmSandboxModule`
+  > ./sandbox.sh -p 4321 -u 'debug-jvmSandboxModule'
   >
   > # You can also use wildcards
   > ./sandbox.sh -p 4321 -u 'debug-*'
@@ -261,29 +261,29 @@ Then the sandbox has been successfully implanted in the target JVM, and opened a
   
 - `-a`
 
-  Activate the module, the module can be activated by the sandbox event
+  Activate the jvmSandboxModule, the jvmSandboxModule can be activated by the sandbox event
   
 - `-A`
 
-  Freeze the module, the module will not be aware of any sandbox after the freeze, but the corresponding code is still in the pile.
+  Freeze the jvmSandboxModule, the jvmSandboxModule will not be aware of any sandbox after the freeze, but the corresponding code is still in the pile.
   
 - `-m`
 
-  To view the module details, the module name needs to match exactly and does not support wildcards.
+  To view the jvmSandboxModule details, the jvmSandboxModule name needs to match exactly and does not support wildcards.
   
   > EXAMPLE
   >
   > ```
-  > # The target JVM process number is 4321，The module to be observed is named `module-mgr`
-  > ./sandbox.sh -p 4321 -m 'module-mgr'
-  >       ID : module-mgr
+  > # The target JVM process number is 4321，The jvmSandboxModule to be observed is named `jvmSandboxModule-mgr`
+  > ./sandbox.sh -p 4321 -m 'jvmSandboxModule-mgr'
+  >       ID : jvmSandboxModule-mgr
   >  VERSION : 0.0.0.1
   >   AUTHOR : luanjia@taobao.com
-  > JAR_FILE : /Users/vlinux/opt/sandbox/lib/../module/sandbox-mgr-module.jar
+  > JAR_FILE : /Users/vlinux/opt/sandbox/lib/../jvmSandboxModule/sandbox-mgr-jvmSandboxModule.jar
    >    STATE : FROZEN
     >     MODE : {AGENT,ATTACH}
-   >    CLASS : class com.alibaba.jvm.sandbox.module.mgr.ModuleMgrModule
-  >   LOADER : ModuleJarClassLoader[crc32=1721245995;file=/Users/vlinux/opt/sandbox/lib/../module/sandbox-mgr-module.jar;]
+   >    CLASS : class com.alibaba.jvm.sandbox.module.mgr.ModuleMgrJvmSandboxModuleeMgrModule
+  >   LOADER : ModuleJarClassLoader[crc32=1721245995;file=/Users/vlinux/opt/sandbox/lib/../jvmSandboxModule/sandbox-mgr-jvmSandboxModule.jar;]
     >     cCnt : 0
     >     mCnt : 0
   > ```

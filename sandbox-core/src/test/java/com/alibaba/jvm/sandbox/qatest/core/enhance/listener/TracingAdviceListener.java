@@ -14,8 +14,8 @@ import static com.alibaba.jvm.sandbox.api.util.GaStringUtils.getJavaClassName;
 import static com.alibaba.jvm.sandbox.api.util.GaStringUtils.getJavaClassNameArray;
 import static com.alibaba.jvm.sandbox.core.util.SandboxStringUtils.toJavaClassNameArray;
 import static com.alibaba.jvm.sandbox.qatest.core.util.AssertUtils.assertArrayEquals;
-import static com.sun.tools.javac.util.StringUtils.toUpperCase;
 import static org.apache.commons.lang3.StringUtils.join;
+import static org.apache.commons.lang3.StringUtils.upperCase;
 
 public class TracingAdviceListener extends AdviceListener {
 
@@ -35,7 +35,7 @@ public class TracingAdviceListener extends AdviceListener {
                 javaClassName,
                 javaMethodName,
                 join(parameterTypes, ","),
-                toUpperCase(Boolean.toString(isTop))
+                upperCase(Boolean.toString(isTop))
         );
     }
 
@@ -54,7 +54,7 @@ public class TracingAdviceListener extends AdviceListener {
                 javaClassName,
                 javaMethodName,
                 join(parameterTypes, ","),
-                toUpperCase(Boolean.toString(isTop)),
+                upperCase(Boolean.toString(isTop)),
                 callLineNum,
                 callJavaClassName,
                 callJavaMethodName,
@@ -78,7 +78,7 @@ public class TracingAdviceListener extends AdviceListener {
                 javaClassName,
                 javaMethodName,
                 join(parameterTypes, ","),
-                toUpperCase(Boolean.toString(isTop)),
+                upperCase(Boolean.toString(isTop)),
                 callLineNum,
                 callJavaClassName,
                 callJavaMethodName,
@@ -99,7 +99,7 @@ public class TracingAdviceListener extends AdviceListener {
                 javaClassName,
                 javaMethodName,
                 join(parameterTypes, ","),
-                toUpperCase(Boolean.toString(isTop)),
+                upperCase(Boolean.toString(isTop)),
                 lineNum
         );
     }

@@ -1,6 +1,6 @@
 package com.alibaba.jvm.sandbox.core.manager.impl;
 
-import com.alibaba.jvm.sandbox.api.Module;
+import com.alibaba.jvm.sandbox.api.JvmSandboxModule;
 import com.alibaba.jvm.sandbox.api.resource.ConfigInfo;
 import com.alibaba.jvm.sandbox.core.CoreConfigure;
 import com.alibaba.jvm.sandbox.core.classloader.ProviderClassLoader;
@@ -110,14 +110,14 @@ public class DefaultProviderManager implements ProviderManager {
     @Override
     public void loading(final String uniqueId,
                         final Class moduleClass,
-                        final Module module,
+                        final JvmSandboxModule jvmSandboxModule,
                         final File moduleJarFile,
                         final ClassLoader moduleClassLoader) throws Throwable {
         for (final ModuleLoadingChain chain : moduleLoadingChains) {
             chain.loading(
                     uniqueId,
                     moduleClass,
-                    module,
+                    jvmSandboxModule,
                     moduleJarFile,
                     moduleClassLoader
             );

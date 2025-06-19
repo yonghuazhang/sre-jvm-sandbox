@@ -1,8 +1,8 @@
 package com.alibaba.jvm.sandbox.module.debug;
 
 import com.alibaba.jvm.sandbox.api.Information;
+import com.alibaba.jvm.sandbox.api.JvmSandboxModule;
 import com.alibaba.jvm.sandbox.api.LoadCompleted;
-import com.alibaba.jvm.sandbox.api.Module;
 import com.alibaba.jvm.sandbox.api.event.BeforeEvent;
 import com.alibaba.jvm.sandbox.api.event.Event;
 import com.alibaba.jvm.sandbox.api.listener.EventListener;
@@ -22,9 +22,9 @@ import static com.alibaba.jvm.sandbox.api.util.GaStringUtils.getJavaClassName;
  *
  * @author luanjia@taobao.com
  */
-@MetaInfServices(Module.class)
+@MetaInfServices(JvmSandboxModule.class)
 @Information(id = "debug-exception-logger", version = "0.0.2", author = "luanjia@taobao.com")
-public class LogExceptionModule implements Module, LoadCompleted {
+public class LogExceptionModule implements JvmSandboxModule, LoadCompleted {
 
     private final Logger exLogger = LoggerFactory.getLogger("DEBUG-EXCEPTION-LOGGER");
 

@@ -1,7 +1,7 @@
 package com.alibaba.jvm.sandbox.module.debug;
 
 import com.alibaba.jvm.sandbox.api.Information;
-import com.alibaba.jvm.sandbox.api.Module;
+import com.alibaba.jvm.sandbox.api.JvmSandboxModule;
 import com.alibaba.jvm.sandbox.api.annotation.Command;
 import com.alibaba.jvm.sandbox.api.event.BeforeEvent;
 import com.alibaba.jvm.sandbox.api.event.Event;
@@ -42,9 +42,9 @@ import static com.alibaba.jvm.sandbox.api.event.Event.Type.*;
  * <li>并发控制：c-limit</li>
  * </ul>
  */
-@MetaInfServices(Module.class)
+@MetaInfServices(JvmSandboxModule.class)
 @Information(id = "debug-ralph", version = "0.0.2", author = "luanjia@taobao.com")
-public class DebugRalphModule extends ParamSupported implements Module {
+public class DebugRalphModule extends ParamSupported implements JvmSandboxModule {
 
     @Resource
     private ModuleEventWatcher moduleEventWatcher;

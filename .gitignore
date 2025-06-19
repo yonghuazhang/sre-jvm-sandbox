@@ -10,10 +10,10 @@ sandbox-core/target/
 sandbox-provider-api/target/
 sandbox-spy/target/
 sandbox-agent/target/
-sandbox-debug-module/target/
-sandbox-mgr-module/target/
+sandbox-debug-jvmSandboxModule/target/
+sandbox-mgr-jvmSandboxModule/target/
 sandbox-mgr-provider/target/
-sandbox-module-starter/target/
+sandbox-jvmSandboxModule-starter/target/
 target/
 !sandbox-core/src/test/java/com/alibaba/jvm/sandbox/qatest/core/enhance/target
 

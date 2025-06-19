@@ -1,7 +1,7 @@
 package com.alibaba.jvm.sandbox.qatest.core.util;
 
 import com.alibaba.jvm.sandbox.api.Information;
-import com.alibaba.jvm.sandbox.api.Module;
+import com.alibaba.jvm.sandbox.api.JvmSandboxModule;
 
 import java.io.File;
 import java.io.IOException;
@@ -9,16 +9,16 @@ import java.io.IOException;
 public class ModuleTests {
 
     @Information(id="test-module")
-    public static final class TestModule implements Module {
+    public static final class TestJvmSandboxModule implements JvmSandboxModule {
 
     }
 
     public static void main(String... args) throws IOException {
 
-        System.out.println(TestModule.class.getName());
+        System.out.println(TestJvmSandboxModule.class.getName());
 
         SandboxModuleJarBuilder.building(new File("/Users/vlinux/test-module.jar"))
-                .putModuleClass(TestModule.class)
+                .putModuleClass(TestJvmSandboxModule.class)
                 .build();
     }
 

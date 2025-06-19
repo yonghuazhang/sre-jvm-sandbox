@@ -141,7 +141,7 @@ try {
            SERVER_PORT : 55756
         UNSAFE_SUPPORT : ENABLE
           SANDBOX_HOME : /Users/vlinux/opt/sandbox
-     SYSTEM_MODULE_LIB : /Users/vlinux/opt/sandbox/module
+     SYSTEM_MODULE_LIB : /Users/vlinux/opt/sandbox/jvmSandboxModule
        USER_MODULE_LIB : ~/.sandbox-module;
    SYSTEM_PROVIDER_LIB : /Users/vlinux/opt/sandbox/provider
     EVENT_POOL_SUPPORT : DISABLE

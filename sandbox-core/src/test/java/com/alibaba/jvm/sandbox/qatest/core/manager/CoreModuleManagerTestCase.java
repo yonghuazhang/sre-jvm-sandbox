@@ -1,7 +1,7 @@
 package com.alibaba.jvm.sandbox.qatest.core.manager;
 
 import com.alibaba.jvm.sandbox.api.Information;
-import com.alibaba.jvm.sandbox.api.Module;
+import com.alibaba.jvm.sandbox.api.JvmSandboxModule;
 import com.alibaba.jvm.sandbox.api.ModuleException;
 import com.alibaba.jvm.sandbox.core.CoreConfigure;
 import com.alibaba.jvm.sandbox.core.CoreModule;
@@ -34,7 +34,7 @@ public class CoreModuleManagerTestCase {
     private final Logger logger = LoggerFactory.getLogger(getClass());
 
     @Information(id = "broken-on-cinit")
-    public static class BrokenOnCInitModule implements Module {
+    public static class BrokenOnCInitModule implements JvmSandboxModule {
         static {
             if (true) {
                 throw new RuntimeException("BROKEN-ON-CINIT");
@@ -43,7 +43,7 @@ public class CoreModuleManagerTestCase {
     }
 
     @Information(id = "broken-on-load")
-    public static class BrokenOnLoadModule extends TracingLifeCycleModule implements Module {
+    public static class BrokenOnLoadModule extends TracingLifeCycleModule implements JvmSandboxModule {
         @Override
         public void onLoad() throws Throwable {
             super.onLoad();
@@ -52,7 +52,7 @@ public class CoreModuleManagerTestCase {
     }
 
     @Information(id = "broken-on-unload")
-    public static class BrokenOnUnLoadModule extends TracingLifeCycleModule implements Module {
+    public static class BrokenOnUnLoadModule extends TracingLifeCycleModule implements JvmSandboxModule {
         @Override
         public void onUnload() {
             super.onUnload();
@@ -61,7 +61,7 @@ public class CoreModuleManagerTestCase {
     }
 
     @Information(id = "broken-on-active")
-    public static class BrokenOnActiveModule extends TracingLifeCycleModule implements Module {
+    public static class BrokenOnActiveModule extends TracingLifeCycleModule implements JvmSandboxModule {
         @Override
         public void onActive() {
             super.onActive();
@@ -70,7 +70,7 @@ public class CoreModuleManagerTestCase {
     }
 
     @Information(id = "broken-on-lazy-active", isActiveOnLoad = false)
-    public static class BrokenOnLazyActiveModule extends TracingLifeCycleModule implements Module {
+    public static class BrokenOnLazyActiveModule extends TracingLifeCycleModule implements JvmSandboxModule {
         @Override
         public void onActive() {
             super.onActive();
@@ -79,7 +79,7 @@ public class CoreModuleManagerTestCase {
     }
 
     @Information(id = "broken-on-frozen")
-    public static class BrokenOnFrozenModule extends TracingLifeCycleModule implements Module {
+    public static class BrokenOnFrozenModule extends TracingLifeCycleModule implements JvmSandboxModule {
         @Override
         public void onFrozen() {
             super.onFrozen();
@@ -88,7 +88,7 @@ public class CoreModuleManagerTestCase {
     }
 
     @Information(id = "broken-on-load-completed")
-    public static class BrokenOnLoadCompletedModule extends TracingLifeCycleModule implements Module {
+    public static class BrokenOnLoadCompletedModule extends TracingLifeCycleModule implements JvmSandboxModule {
         @Override
         public void loadCompleted() {
             super.loadCompleted();
@@ -97,12 +97,12 @@ public class CoreModuleManagerTestCase {
     }
 
     @Information(id = "normal-module")
-    public static class NormalModule extends TracingLifeCycleModule implements Module {
+    public static class NormalModule extends TracingLifeCycleModule implements JvmSandboxModule {
 
     }
 
     @Information(id = "normal-no-lazy-active-module", isActiveOnLoad = false)
-    public static class NormalOnLazyActiveModule extends TracingLifeCycleModule implements Module {
+    public static class NormalOnLazyActiveModule extends TracingLifeCycleModule implements JvmSandboxModule {
 
     }
 
@@ -123,9 +123,9 @@ public class CoreModuleManagerTestCase {
     }
 
     private File buildingModuleJarFileWithModuleClass(final File targetModuleJarFile,
-                                                      final Class<? extends Module>... classOfModules) throws IOException {
+                                                      final Class<? extends JvmSandboxModule>... classOfModules) throws IOException {
         final SandboxModuleJarBuilder sandboxModuleJarBuilder = SandboxModuleJarBuilder.building(targetModuleJarFile);
-        for (final Class<? extends Module> classOfModule : classOfModules) {
+        for (final Class<? extends JvmSandboxModule> classOfModule : classOfModules) {
             sandboxModuleJarBuilder.putModuleClass(classOfModule);
         }
         return sandboxModuleJarBuilder.build();
@@ -243,12 +243,12 @@ public class CoreModuleManagerTestCase {
 
 
     @Information(id = "another-normal-module")
-    public static class AnotherNormalModule implements Module {
+    public static class AnotherNormalModule implements JvmSandboxModule {
 
     }
 
     @Information(id = "another-normal-module")
-    public static class ModifyAnotherNormalModule implements Module {
+    public static class ModifyAnotherNormalModule implements JvmSandboxModule {
 
     }
 

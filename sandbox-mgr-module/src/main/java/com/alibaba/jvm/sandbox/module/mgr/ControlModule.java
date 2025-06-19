@@ -1,7 +1,7 @@
 package com.alibaba.jvm.sandbox.module.mgr;
 
 import com.alibaba.jvm.sandbox.api.Information;
-import com.alibaba.jvm.sandbox.api.Module;
+import com.alibaba.jvm.sandbox.api.JvmSandboxModule;
 import com.alibaba.jvm.sandbox.api.annotation.Command;
 import com.alibaba.jvm.sandbox.api.resource.ConfigInfo;
 import org.apache.commons.lang3.reflect.MethodUtils;
@@ -13,9 +13,9 @@ import javax.annotation.Resource;
 import java.io.PrintWriter;
 import java.lang.reflect.InvocationTargetException;
 
-@MetaInfServices(Module.class)
+@MetaInfServices(JvmSandboxModule.class)
 @Information(id = "sandbox-control", version = "0.0.3", author = "luanjia@taobao.com")
-public class ControlModule implements Module {
+public class ControlModule implements JvmSandboxModule {
 
     private final Logger logger = LoggerFactory.getLogger(getClass());
 

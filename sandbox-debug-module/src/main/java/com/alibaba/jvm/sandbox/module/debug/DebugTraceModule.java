@@ -1,7 +1,7 @@
 package com.alibaba.jvm.sandbox.module.debug;
 
 import com.alibaba.jvm.sandbox.api.Information;
-import com.alibaba.jvm.sandbox.api.Module;
+import com.alibaba.jvm.sandbox.api.JvmSandboxModule;
 import com.alibaba.jvm.sandbox.api.annotation.Command;
 import com.alibaba.jvm.sandbox.api.http.printer.ConcurrentLinkedQueuePrinter;
 import com.alibaba.jvm.sandbox.api.http.printer.Printer;
@@ -21,9 +21,9 @@ import java.util.Map;
  * 模仿Greys的trace命令
  * <p>测试用模块</p>
  */
-@MetaInfServices(Module.class)
+@MetaInfServices(JvmSandboxModule.class)
 @Information(id = "debug-trace", version = "0.0.2", author = "luanjia@taobao.com")
-public class DebugTraceModule extends ParamSupported implements Module {
+public class DebugTraceModule extends ParamSupported implements JvmSandboxModule {
 
     @Resource
     private ModuleEventWatcher moduleEventWatcher;

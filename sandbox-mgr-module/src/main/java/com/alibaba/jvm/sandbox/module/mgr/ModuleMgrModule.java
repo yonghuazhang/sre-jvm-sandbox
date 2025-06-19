@@ -1,7 +1,7 @@
 package com.alibaba.jvm.sandbox.module.mgr;
 
 import com.alibaba.jvm.sandbox.api.Information;
-import com.alibaba.jvm.sandbox.api.Module;
+import com.alibaba.jvm.sandbox.api.JvmSandboxModule;
 import com.alibaba.jvm.sandbox.api.ModuleException;
 import com.alibaba.jvm.sandbox.api.annotation.Command;
 import com.alibaba.jvm.sandbox.api.resource.ModuleManager;
@@ -28,9 +28,9 @@ import static org.apache.commons.lang3.StringUtils.EMPTY;
  *
  * @author luanjia@taobao.com
  */
-@MetaInfServices(Module.class)
+@MetaInfServices(JvmSandboxModule.class)
 @Information(id = "sandbox-module-mgr", author = "luanjia@taobao.com", version = "0.0.2")
-public class ModuleMgrModule implements Module {
+public class ModuleMgrModule implements JvmSandboxModule {
 
     private final Logger logger = LoggerFactory.getLogger(getClass());
 
@@ -46,16 +46,16 @@ public class ModuleMgrModule implements Module {
     }
 
     // 搜索模块
-    private Collection<Module> search(final String idsStringPattern) {
-        final Collection<Module> foundModules = new ArrayList<Module>();
-        for (Module module : moduleManager.list()) {
-            final Information moduleInfo = module.getClass().getAnnotation(Information.class);
+    private Collection<JvmSandboxModule> search(final String idsStringPattern) {
+        final Collection<JvmSandboxModule> foundJvmSandboxModules = new ArrayList<JvmSandboxModule>();
+        for (JvmSandboxModule jvmSandboxModule : moduleManager.list()) {
+            final Information moduleInfo = jvmSandboxModule.getClass().getAnnotation(Information.class);
             if (!matching(moduleInfo.id(), idsStringPattern)) {
                 continue;
             }
-            foundModules.add(module);
+            foundJvmSandboxModules.add(jvmSandboxModule);
         }
-        return foundModules;
+        return foundJvmSandboxModules;
     }
 
     // 输出信息到客户端
@@ -68,9 +68,9 @@ public class ModuleMgrModule implements Module {
     public void list(final PrintWriter writer) throws IOException {
 
         int total = 0;
-        for (final Module module : moduleManager.list()) {
+        for (final JvmSandboxModule jvmSandboxModule : moduleManager.list()) {
 
-            final Information info = module.getClass().getAnnotation(Information.class);
+            final Information info = jvmSandboxModule.getClass().getAnnotation(Information.class);
 
             try {
                 final boolean isActivated = moduleManager.isActivated(info.id());
@@ -95,7 +95,7 @@ public class ModuleMgrModule implements Module {
 
             } catch (ModuleException me) {
                 logger.warn("get module info occur error when list modules, module[id={};class={};], error={}, ignore this module.",
-                        me.getUniqueId(), module.getClass(), me.getErrorCode(), me);
+                        me.getUniqueId(), jvmSandboxModule.getClass(), me.getErrorCode(), me);
             }
 
         }
@@ -126,8 +126,8 @@ public class ModuleMgrModule implements Module {
                        final PrintWriter writer) {
         int total = 0;
         final String idsStringPattern = getParamWithDefault(param, "ids", EMPTY);
-        for (final Module module : search(idsStringPattern)) {
-            final Information info = module.getClass().getAnnotation(Information.class);
+        for (final JvmSandboxModule jvmSandboxModule : search(idsStringPattern)) {
+            final Information info = jvmSandboxModule.getClass().getAnnotation(Information.class);
             try {
                 moduleManager.unload(info.id());
                 total++;
@@ -144,8 +144,8 @@ public class ModuleMgrModule implements Module {
                        final PrintWriter writer) throws ModuleException {
         int total = 0;
         final String idsStringPattern = getParamWithDefault(param, "ids", EMPTY);
-        for (final Module module : search(idsStringPattern)) {
-            final Information info = module.getClass().getAnnotation(Information.class);
+        for (final JvmSandboxModule jvmSandboxModule : search(idsStringPattern)) {
+            final Information info = jvmSandboxModule.getClass().getAnnotation(Information.class);
             final boolean isActivated = moduleManager.isActivated(info.id());
             if (!isActivated) {
                 try {
@@ -167,8 +167,8 @@ public class ModuleMgrModule implements Module {
                        final PrintWriter writer) throws ModuleException {
         int total = 0;
         final String idsStringPattern = getParamWithDefault(param, "ids", EMPTY);
-        for (final Module module : search(idsStringPattern)) {
-            final Information info = module.getClass().getAnnotation(Information.class);
+        for (final JvmSandboxModule jvmSandboxModule : search(idsStringPattern)) {
+            final Information info = jvmSandboxModule.getClass().getAnnotation(Information.class);
             final boolean isActivated = moduleManager.isActivated(info.id());
             if (isActivated) {
                 try {
@@ -196,13 +196,13 @@ public class ModuleMgrModule implements Module {
             return;
         }
 
-        final Module module = moduleManager.get(uniqueId);
-        if (null == module) {
+        final JvmSandboxModule jvmSandboxModule = moduleManager.get(uniqueId);
+        if (null == jvmSandboxModule) {
             writer.println(String.format("module[id=%s] is not existed.", uniqueId));
             return;
         }
 
-        final Information info = module.getClass().getAnnotation(Information.class);
+        final Information info = jvmSandboxModule.getClass().getAnnotation(Information.class);
         final boolean isActivated = moduleManager.isActivated(info.id());
         final int cCnt = moduleManager.cCnt(info.id());
         final int mCnt = moduleManager.mCnt(info.id());
@@ -214,8 +214,8 @@ public class ModuleMgrModule implements Module {
                 "JAR_FILE : " + jarFile.getPath() + "\n" +
                 "   STATE : " + (isActivated ? "ACTIVE" : "FROZEN") + "\n" +
                 "    MODE : " + ArrayUtils.toString(info.mode()) + "\n" +
-                "   CLASS : " + module.getClass().getName() + "\n" +
-                "  LOADER : " + module.getClass().getClassLoader() + "\n" +
+                "   CLASS : " + jvmSandboxModule.getClass().getName() + "\n" +
+                "  LOADER : " + jvmSandboxModule.getClass().getClassLoader() + "\n" +
                 "    cCnt : " + cCnt + "\n" +
                 "    mCnt : " + mCnt;
 

@@ -1,6 +1,6 @@
 package com.alibaba.jvm.sandbox.provider.api;
 
-import com.alibaba.jvm.sandbox.api.Module;
+import com.alibaba.jvm.sandbox.api.JvmSandboxModule;
 
 import java.io.File;
 
@@ -21,12 +21,12 @@ public interface ModuleLoadingChain {
      *
      * @param uniqueId          模块ID
      * @param moduleClass       模块类
-     * @param module            模块实例
+     * @param jvmSandboxModule            模块实例
      * @param moduleJarFile     模块所在Jar文件
      * @param moduleClassLoader 负责加载模块的ClassLoader
      * @throws Throwable 模块加载异常
      */
-    void loading(final String uniqueId, final Class moduleClass, final Module module, final File moduleJarFile,
+    void loading(final String uniqueId, final Class moduleClass, final JvmSandboxModule jvmSandboxModule, final File moduleJarFile,
                  final ClassLoader moduleClassLoader) throws Throwable;
 
 }

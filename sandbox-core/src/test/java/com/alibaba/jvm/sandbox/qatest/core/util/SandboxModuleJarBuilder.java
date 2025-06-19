@@ -1,6 +1,6 @@
 package com.alibaba.jvm.sandbox.qatest.core.util;
 
-import com.alibaba.jvm.sandbox.api.Module;
+import com.alibaba.jvm.sandbox.api.JvmSandboxModule;
 import org.apache.commons.lang3.StringUtils;
 
 import java.io.File;
@@ -16,7 +16,7 @@ public class SandboxModuleJarBuilder extends JarBuilder {
         super(targetJarFile);
     }
 
-    public SandboxModuleJarBuilder putModuleClass(final Class<? extends Module> classOfModule) throws IOException {
+    public SandboxModuleJarBuilder putModuleClass(final Class<? extends JvmSandboxModule> classOfModule) throws IOException {
         super.putEntry(classOfModule);
         moduleSpiSet.add(classOfModule.getName());
         return this;

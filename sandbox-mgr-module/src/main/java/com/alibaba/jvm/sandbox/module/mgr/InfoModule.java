@@ -1,7 +1,7 @@
 package com.alibaba.jvm.sandbox.module.mgr;
 
 import com.alibaba.jvm.sandbox.api.Information;
-import com.alibaba.jvm.sandbox.api.Module;
+import com.alibaba.jvm.sandbox.api.JvmSandboxModule;
 import com.alibaba.jvm.sandbox.api.annotation.Command;
 import com.alibaba.jvm.sandbox.api.event.Event;
 import com.alibaba.jvm.sandbox.api.resource.ConfigInfo;
@@ -16,9 +16,9 @@ import java.io.PrintWriter;
  *
  * @author luanjia@taobao.com
  */
-@MetaInfServices(Module.class)
+@MetaInfServices(JvmSandboxModule.class)
 @Information(id = "sandbox-info", version = "0.0.4", author = "luanjia@taobao.com")
-public class InfoModule implements Module {
+public class InfoModule implements JvmSandboxModule {
 
     @Resource
     private ConfigInfo configInfo;

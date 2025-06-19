@@ -1,7 +1,7 @@
 package com.alibaba.jvm.sandbox.core.manager.impl;
 
 import com.alibaba.jvm.sandbox.api.Information;
-import com.alibaba.jvm.sandbox.api.Module;
+import com.alibaba.jvm.sandbox.api.JvmSandboxModule;
 import com.alibaba.jvm.sandbox.core.classloader.ModuleJarClassLoader;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -36,19 +36,19 @@ class ModuleJarLoader {
                                    final ModuleLoadCallback mCb) {
 
         final Set<String> loadedModuleUniqueIds = new LinkedHashSet<String>();
-        final ServiceLoader<Module> moduleServiceLoader = ServiceLoader.load(Module.class, moduleClassLoader);
-        final Iterator<Module> moduleIt = moduleServiceLoader.iterator();
+        final ServiceLoader<JvmSandboxModule> moduleServiceLoader = ServiceLoader.load(JvmSandboxModule.class, moduleClassLoader);
+        final Iterator<JvmSandboxModule> moduleIt = moduleServiceLoader.iterator();
         while (moduleIt.hasNext()) {
 
-            final Module module;
+            final JvmSandboxModule jvmSandboxModule;
             try {
-                module = moduleIt.next();
+                jvmSandboxModule = moduleIt.next();
             } catch (Throwable cause) {
                 logger.warn("loading module instance failed: instance occur error, will be ignored. module-jar={}", moduleJarFile, cause);
                 continue;
             }
 
-            final Class<?> classOfModule = module.getClass();
+            final Class<?> classOfModule = jvmSandboxModule.getClass();
 
             // 判断模块是否实现了@Information标记
             if (!classOfModule.isAnnotationPresent(Information.class)) {
@@ -85,7 +85,7 @@ class ModuleJarLoader {
 
             try {
                 if (null != mCb) {
-                    mCb.onLoad(uniqueId, classOfModule, module, moduleJarFile, moduleClassLoader);
+                    mCb.onLoad(uniqueId, classOfModule, jvmSandboxModule, moduleJarFile, moduleClassLoader);
                 }
             } catch (Throwable cause) {
                 logger.warn("loading module instance failed: MODULE-LOADER-PROVIDER denied, will be ignored. module={};class={};module-jar={};",
@@ -148,14 +148,14 @@ class ModuleJarLoader {
          *
          * @param uniqueId          模块ID
          * @param moduleClass       模块类
-         * @param module            模块实例
+         * @param jvmSandboxModule            模块实例
          * @param moduleJarFile     模块所在Jar文件
          * @param moduleClassLoader 负责加载模块的ClassLoader
          * @throws Throwable 加载回调异常
          */
         void onLoad(String uniqueId,
                     Class moduleClass,
-                    Module module,
+                    JvmSandboxModule jvmSandboxModule,
                     File moduleJarFile,
                     ModuleJarClassLoader moduleClassLoader) throws Throwable;
 

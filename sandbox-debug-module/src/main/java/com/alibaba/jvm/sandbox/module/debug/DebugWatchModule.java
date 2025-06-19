@@ -1,7 +1,7 @@
 package com.alibaba.jvm.sandbox.module.debug;
 
 import com.alibaba.jvm.sandbox.api.Information;
-import com.alibaba.jvm.sandbox.api.Module;
+import com.alibaba.jvm.sandbox.api.JvmSandboxModule;
 import com.alibaba.jvm.sandbox.api.annotation.Command;
 import com.alibaba.jvm.sandbox.api.http.printer.ConcurrentLinkedQueuePrinter;
 import com.alibaba.jvm.sandbox.api.http.printer.Printer;
@@ -28,9 +28,9 @@ import static com.alibaba.jvm.sandbox.module.debug.DebugWatchModule.Trigger.*;
  *
  * @author luanjia@taobao.com
  */
-@MetaInfServices(Module.class)
+@MetaInfServices(JvmSandboxModule.class)
 @Information(id = "debug-watch", version = "0.0.2", author = "luanjia@taobao.com")
-public class DebugWatchModule extends ParamSupported implements Module {
+public class DebugWatchModule extends ParamSupported implements JvmSandboxModule {
 
     @Resource
     private ModuleEventWatcher moduleEventWatcher;

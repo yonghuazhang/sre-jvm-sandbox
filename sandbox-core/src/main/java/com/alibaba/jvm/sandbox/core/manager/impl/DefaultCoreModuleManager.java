@@ -157,7 +157,7 @@ public class DefaultCoreModuleManager implements CoreModuleManager {
      * @throws ModuleException 加载模块失败
      */
     private synchronized void load(final String uniqueId,
-                                   final Module module,
+                                   final JvmSandboxModule module,
                                    final File moduleJarFile,
                                    final ModuleJarClassLoader moduleClassLoader) throws ModuleException {
 
@@ -196,7 +196,7 @@ public class DefaultCoreModuleManager implements CoreModuleManager {
 
     private void injectResourceOnLoadIfNecessary(final CoreModule coreModule) throws ModuleException {
         try {
-            final Module module = coreModule.getModule();
+            final JvmSandboxModule module = coreModule.getModule();
             for (final Field resourceField : FieldUtils.getFieldsWithAnnotation(module.getClass(), Resource.class)) {
                 final Class<?> fieldType = resourceField.getType();
 
@@ -531,7 +531,7 @@ public class DefaultCoreModuleManager implements CoreModuleManager {
         @Override
         public void onLoad(final String uniqueId,
                            final Class moduleClass,
-                           final Module module,
+                           final JvmSandboxModule module,
                            final File moduleJarFile,
                            final ModuleJarClassLoader moduleClassLoader) throws Throwable {
 

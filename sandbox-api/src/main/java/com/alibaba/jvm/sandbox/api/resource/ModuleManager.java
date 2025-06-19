@@ -1,6 +1,6 @@
 package com.alibaba.jvm.sandbox.api.resource;
 
-import com.alibaba.jvm.sandbox.api.Module;
+import com.alibaba.jvm.sandbox.api.JvmSandboxModule;
 import com.alibaba.jvm.sandbox.api.ModuleException;
 
 import java.io.File;
@@ -70,7 +70,7 @@ public interface ModuleManager {
      *
      * @return 模块集合
      */
-    Collection<Module> list();
+    Collection<JvmSandboxModule> list();
 
     /**
      * 获取模块
@@ -78,7 +78,7 @@ public interface ModuleManager {
      * @param uniqueId 模块ID
      * @return 模块
      */
-    Module get(String uniqueId);
+    JvmSandboxModule get(String uniqueId);
 
     /**
      * 获取模块当前渲染的类个数

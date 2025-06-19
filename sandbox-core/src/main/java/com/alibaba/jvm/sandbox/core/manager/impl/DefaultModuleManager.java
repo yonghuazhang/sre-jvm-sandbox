@@ -1,6 +1,6 @@
 package com.alibaba.jvm.sandbox.core.manager.impl;
 
-import com.alibaba.jvm.sandbox.api.Module;
+import com.alibaba.jvm.sandbox.api.JvmSandboxModule;
 import com.alibaba.jvm.sandbox.api.ModuleException;
 import com.alibaba.jvm.sandbox.api.resource.ModuleManager;
 import com.alibaba.jvm.sandbox.core.CoreModule;
@@ -51,16 +51,16 @@ public class DefaultModuleManager implements ModuleManager {
     }
 
     @Override
-    public Collection<Module> list() {
-        final Collection<Module> modules = new ArrayList<Module>();
+    public Collection<JvmSandboxModule> list() {
+        final Collection<JvmSandboxModule> jvmSandboxModules = new ArrayList<JvmSandboxModule>();
         for (final CoreModule coreModule : coreModuleManager.list()) {
-            modules.add(coreModule.getModule());
+            jvmSandboxModules.add(coreModule.getModule());
         }
-        return modules;
+        return jvmSandboxModules;
     }
 
     @Override
-    public Module get(String uniqueId) {
+    public JvmSandboxModule get(String uniqueId) {
         final CoreModule coreModule = coreModuleManager.get(uniqueId);
         return null == coreModule
                 ? null

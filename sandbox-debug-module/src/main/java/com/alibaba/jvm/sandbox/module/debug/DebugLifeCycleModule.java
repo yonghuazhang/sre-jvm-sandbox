@@ -1,7 +1,7 @@
 package com.alibaba.jvm.sandbox.module.debug;
 
 import com.alibaba.jvm.sandbox.api.Information;
-import com.alibaba.jvm.sandbox.api.Module;
+import com.alibaba.jvm.sandbox.api.JvmSandboxModule;
 import com.alibaba.jvm.sandbox.api.ModuleLifecycle;
 import com.alibaba.jvm.sandbox.api.annotation.Command;
 import com.alibaba.jvm.sandbox.api.event.Event;
@@ -32,9 +32,9 @@ import static com.alibaba.jvm.sandbox.module.debug.ParamSupported.getParameter;
  * onUnload，unload
  * loadCompleted
  */
-@MetaInfServices(Module.class)
+@MetaInfServices(JvmSandboxModule.class)
 @Information(id = "debug-lifecycle", version = "0.0.1", author = "luanjia@taobao.com")
-public class DebugLifeCycleModule implements Module, ModuleLifecycle{
+public class DebugLifeCycleModule implements JvmSandboxModule, ModuleLifecycle{
 
     private final Logger lifeCLogger = LoggerFactory.getLogger("DEBUG-LIFECYCLE-LOGGER");
 

@@ -1,6 +1,6 @@
 package com.alibaba.jvm.sandbox.qatest.core.manager;
 
-import com.alibaba.jvm.sandbox.api.Module;
+import com.alibaba.jvm.sandbox.api.JvmSandboxModule;
 import com.alibaba.jvm.sandbox.api.ModuleLifecycle;
 
 import java.util.ArrayList;
@@ -11,7 +11,7 @@ import static com.alibaba.jvm.sandbox.qatest.core.util.AssertUtils.assertArrayEq
 /**
  * 追踪生命周期管理模块
  */
-public abstract class TracingLifeCycleModule implements ModuleLifecycle, Module {
+public abstract class TracingLifeCycleModule implements ModuleLifecycle, JvmSandboxModule {
 
     private final List<LifeCycleType> lifeCycleTypeTracings = new ArrayList<LifeCycleType>();
 

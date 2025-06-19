@@ -1,6 +1,6 @@
 package com.alibaba.jvm.sandbox.core;
 
-import com.alibaba.jvm.sandbox.api.Module;
+import com.alibaba.jvm.sandbox.api.JvmSandboxModule;
 import com.alibaba.jvm.sandbox.core.classloader.ModuleJarClassLoader;
 import com.alibaba.jvm.sandbox.core.manager.impl.SandboxClassFileTransformer;
 import org.slf4j.Logger;
@@ -29,7 +29,7 @@ public class CoreModule {
     private final ModuleJarClassLoader loader;
 
     // 模块
-    private final Module module;
+    private final JvmSandboxModule jvmSandboxModule;
 
     // 模块的类转换器
     private final Set<SandboxClassFileTransformer> sandboxClassFileTransformers
@@ -51,16 +51,16 @@ public class CoreModule {
      * @param uniqueId 模块ID
      * @param jarFile  模块归属Jar文件
      * @param loader   模块加载ClassLoader
-     * @param module   模块
+     * @param jvmSandboxModule   模块
      */
     public CoreModule(final String uniqueId,
                       final File jarFile,
                       final ModuleJarClassLoader loader,
-                      final Module module) {
+                      final JvmSandboxModule jvmSandboxModule) {
         this.uniqueId = uniqueId;
         this.jarFile = jarFile;
         this.loader = loader;
-        this.module = module;
+        this.jvmSandboxModule = jvmSandboxModule;
     }
 
     /**
@@ -136,8 +136,8 @@ public class CoreModule {
      *
      * @return 模块实例
      */
-    public Module getModule() {
-        return module;
+    public JvmSandboxModule getModule() {
+        return jvmSandboxModule;
     }
 
     /**
@@ -180,7 +180,7 @@ public class CoreModule {
         return String.format(
                 "module[id=%s;class=%s;]",
                 uniqueId,
-                module.getClass()
+                jvmSandboxModule.getClass()
         );
     }
 

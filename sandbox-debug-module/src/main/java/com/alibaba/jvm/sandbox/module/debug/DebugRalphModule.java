@@ -139,7 +139,7 @@ public class DebugRalphModule extends ParamSupported implements JvmSandboxModule
 
     /*
      * 速率控制
-     * -d 'debug-ralph/r-limit?class=<CLASS>&method=<METHOD>&c=<RATE>'
+     * -d 'debug-ralph/r-limit?class=<CLASS>&method=<METHOD>&r=<RATE>'
      */
     @Command("r-limit")
     public void rateLimit(final Map<String, String> param, final PrintWriter writer) {

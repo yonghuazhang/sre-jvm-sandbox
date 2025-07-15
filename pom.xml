@@ -5,14 +5,14 @@
 
     <groupId>com.alibaba.jvm.sandbox</groupId>
     <artifactId>sandbox</artifactId>
-    <version>1.17.0</version>
+    <version>1.17.2</version>
     <packaging>pom</packaging>
 
     <name>sandbox ${sandbox.version}</name>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <sandbox.version>1.17.0</sandbox.version>
+        <sandbox.version>1.17.2</sandbox.version>
     </properties>
 
     <profiles>
@@ -95,17 +95,17 @@
             </plugin>
 
             <!-- 为了发布到MAVEN中央仓库而用的插件 -->
-            <plugin>
+           <!-- <plugin>
                 <groupId>org.sonatype.plugins</groupId>
                 <artifactId>nexus-staging-maven-plugin</artifactId>
                 <version>1.6.7</version>
                 <extensions>true</extensions>
                 <configuration>
-                    <serverId>luanjia-ossrh</serverId>
-                    <nexusUrl>https://oss.sonatype.org/</nexusUrl>
+                    <serverId>yonghzhang</serverId>
+                    <nexusUrl>https://jfrog.gopayinc.com.cn/</nexusUrl>
                     <autoReleaseAfterClose>true</autoReleaseAfterClose>
                 </configuration>
-            </plugin>
+            </plugin>-->
             <!-- plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-gpg-plugin</artifactId>
@@ -256,15 +256,24 @@
     </scm -->
     <repositories>
         <repository>
-            <id>centralSnapshots</id>
+            <id>snapshots</id>
             <url>https://jfrog.gopayinc.com.cn/artifactory/maven-snapshots/</url>
-            <releases>
-                <enabled>false</enabled>
-            </releases>
-            <snapshots>
-                <enabled>true</enabled>
-            </snapshots>
+        </repository>
+        <repository>
+            <id>releases</id>
+            <url>https://jfrog.gopayinc.com.cn/artifactory/maven-releases/</url>
         </repository>
     </repositories>
+
+    <distributionManagement>
+        <snapshotRepository>
+            <id>snapshots</id>
+            <url>https://jfrog.gopayinc.com.cn/artifactory/maven-snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>releases</id>
+            <url>https://jfrog.gopayinc.com.cn/artifactory/maven-releases/</url>
+        </repository>
+    </distributionManagement>
 
 </project>

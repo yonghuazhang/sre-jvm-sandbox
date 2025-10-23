@@ -288,8 +288,10 @@ function sandbox_debug_curl() {
   if [[ "$host" == "0.0.0.0" ]]; then
     host="127.0.0.1"
   fi
-  curl -N -s "http://${host}:${port}/sandbox/${TARGET_NAMESPACE}/${1}" ||
-    exit_on_err 1 "target JVM ${TARGET_JVM_PID} lose response."
+  curl -N -s "http://${host}:${port}/sandbox/${TARGET_NAMESPACE}/${1}"
+  if [[ $? -ne 0 ]]; then
+    wget -qO- "http://${host}:${port}/sandbox/${TARGET_NAMESPACE}/${1}" || exit_on_err 1 "target JVM ${TARGET_JVM_PID} lose response."
+  fi
 }
 
 # the sandbox main function
